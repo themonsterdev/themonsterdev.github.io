@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheMonsterDev — Dev · Reverse · Sécurité</title>
+  <meta name="description" content="Portfolio de TheMonsterDev : développement, rétro-ingénierie et sécurité informatique (éthique)." />
+  <meta property="og:title" content="TheMonsterDev — Dev · Reverse · Sécurité" />
+  <meta property="og:description" content="Portfolio de TheMonsterDev : développement, rétro-ingénierie et sécurité informatique (éthique)." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c5cff'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%230a0a0f' font-family='monospace' font-weight='bold'%3E%3E%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg-soft: #12121a;
+      --card: #16161f;
+      --border: #26262f;
+      --text: #e8e8f0;
+      --muted: #9a9aae;
+      --accent: #7c5cff;
+      --accent-2: #22d3ee;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --radius: 16px;
+      --nav-h: 72px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f7f7fb;
+      --bg-soft: #ffffff;
+      --card: #ffffff;
+      --border: #e4e4ee;
+      --text: #14141c;
+      --muted: #5a5a70;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(600px circle at 15% 10%, rgba(124, 92, 255, 0.15), transparent 45%),
+        radial-gradient(700px circle at 85% 90%, rgba(34, 211, 238, 0.12), transparent 45%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-2);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    #progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      height: var(--nav-h);
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 70%, transparent);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    @supports not (backdrop-filter: blur(1px)) {
+      nav { background: var(--bg); }
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      gap: 16px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      padding: 6px 0;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { transform: scaleX(1); }
+    .nav-links a.active { color: var(--text); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s;
+    }
+
+    .icon-btn:hover { transform: translateY(-2px); }
+
+    .burger { display: none; }
+
+    /* HERO */
+    .hero {
+      min-height: calc(100vh - var(--nav-h));
+      display: grid;
+      place-items: center;
+      padding: 60px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      background: var(--bg-soft);
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 10px var(--ok);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 .grad {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 30px;
+    }
+
+    .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0a0a0f;
+      box-shadow: 0 8px 30px rgba(124, 92, 255, 0.35);
+    }
+
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* TERMINAL */
+    .terminal {
+      background: #0c0c14;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+    }
+
+    .terminal-bar {
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px;
+      background: #14141f;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .terminal-bar span { width: 11px; height: 11px; border-radius: 50%; }
+    .terminal-bar span:nth-child(1) { background: #ff5f57; }
+    .terminal-bar span:nth-child(2) { background: #febc2e; }
+    .terminal-bar span:nth-child(3) { background: #28c840; }
+
+    .terminal-body {
+      padding: 16px;
+      min-height: 220px;
+      color: #c8c8e0;
+      line-height: 1.7;
+    }
+
+    .terminal-body .prompt { color: var(--accent-2); }
+    .terminal-body .ok { color: var(--ok); }
+    .terminal-body .warn { color: var(--warn); }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 1.05em;
+      background: var(--accent-2);
+      vertical-align: text-bottom;
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* SECTIONS */
+    section {
+      padding: 80px 0;
+      scroll-margin-top: calc(var(--nav-h) + 16px);
+      position: relative;
+    }
+
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent-2);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 40px;
+      max-width: 640px;
+    }
+
+    /* GRILLE BENTO PARTAGÉE : COMPÉTENCES & PROJETS */
+    .skills-grid,
+    .skills-bento,
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .skills-grid > *,
+    .skills-bento > *,
+    .grid > * {
+      grid-column: span 6;
+    }
+
+    .skill-card,
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .skill-card::before,
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .skill-card:hover,
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(124, 92, 255, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .skill-card:hover::before,
+    .card:hover::before { opacity: 1; }
+
+    .skill-card--featured,
+    .card--featured {
+      background:
+        radial-gradient(420px circle at 100% 0%, rgba(124, 92, 255, 0.14), transparent 55%),
+        var(--card);
+      border-color: rgba(124, 92, 255, 0.35);
+    }
+
+    .skill-card--wide,
+    .card--wide {
+      grid-column: span 12;
+    }
+
+    .skill-top,
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .skill-icon,
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: color-mix(in srgb, var(--accent) 14%, var(--bg-soft));
+      border: 1px solid rgba(124, 92, 255, 0.3);
+      color: var(--accent-2);
+      font-size: 1.15rem;
+    }
+
+    .skill-icon svg { width: 19px; height: 19px; }
+
+    .skill-meta,
+    .card-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+    }
+
+    .skill-card h3,
+    .card h3 { font-size: 1.06rem; font-weight: 700; }
+
+    .skill-desc,
+    .card p { color: var(--muted); font-size: 0.9rem; }
+
+    .card p { flex: 1; }
+
+    .skill-list,
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .skill-card .tag:hover,
+    .card .tag:hover {
+      color: var(--text);
+      border-color: rgba(34, 211, 238, 0.45);
+      background: color-mix(in srgb, var(--accent-2) 10%, var(--bg-soft));
+    }
+
+    .card-links {
+      display: flex;
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-link {
+      font-size: 0.85rem;
+      color: var(--accent-2);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .card-link:hover { text-decoration: underline; }
+
+    /* STACK BARS */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px 40px;
+      margin-top: 10px;
+    }
+
+    .stack-item { display: flex; flex-direction: column; gap: 8px; }
+
+    .stack-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+    }
+
+    .stack-head span:last-child {
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    .bar {
+      height: 8px;
+      border-radius: 100px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 100px;
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* TIMELINE */
+    .timeline { position: relative; padding-left: 28px; margin-top: 10px; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2), transparent);
+    }
+
+    .tl-item { position: relative; padding: 0 0 28px 20px; }
+    .tl-item:last-child { padding-bottom: 0; }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -24px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+
+    .tl-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent-2);
+      margin-bottom: 4px;
+    }
+
+    .tl-item h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .tl-item p { color: var(--muted); font-size: 0.92rem; }
+
+    /* WRITE-UPS */
+    .writeups { display: flex; flex-direction: column; gap: 12px; }
+
+    .writeup {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .writeup:hover {
+      transform: translateX(4px);
+      border-color: rgba(124, 92, 255, 0.45);
+    }
+
+    .writeup-main { display: flex; flex-direction: column; gap: 4px; }
+    .writeup-title { font-weight: 600; font-size: 0.98rem; }
+    .writeup-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .writeup-arrow { color: var(--accent-2); font-size: 1.1rem; }
+
+    /* ÉTHIQUE + À PROPOS */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .about-col {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .about-col h3 {
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .about-col p { color: var(--muted); font-size: 0.93rem; }
+
+    .ethics-col { border-left: 4px solid var(--warn); }
+
+    .stat-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .stat {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat span { font-size: 0.75rem; color: var(--muted); }
+
+    /* CONTACT */
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); font-size: 0.85rem; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .terminal { order: 2; }
+      .about-grid { grid-template-columns: 1fr; }
+
+      .skills-grid > *,
+      .skills-bento > *,
+      .grid > *,
+      .skill-card--wide,
+      .card--wide {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root { --nav-h: 64px; }
+
+      .nav-links {
+        position: fixed;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 24px 16px;
+        transform: translateY(-120%);
+        transition: transform 0.3s ease;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .nav-links.open { transform: translateY(0); }
+
+      .nav-links li { border-bottom: 1px solid var(--border); }
+      .nav-links li:last-child { border-bottom: none; }
+      .nav-links a { display: block; padding: 14px 0; }
+
+      .burger { display: grid; }
+
+      .hero { min-height: auto; padding: 60px 0 40px; }
+      section { padding: 60px 0; }
+      .writeup { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .bar-fill { transition: none; }
+      .cursor { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="progress" role="progressbar" aria-label="Progression de lecture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" href="#" aria-label="Retour en haut">TheMonster<span>Dev</span></a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#writeups">Write-ups</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Changer de thème">🌙</button>
+        <button class="icon-btn burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge"><span class="dot"></span> Ouvert aux collaborations</div>
+        <h1>Dev · <span class="grad">Reverse</span> · Sécurité</h1>
+        <p>Je développe des outils, j'analyse des binaires et je m'intéresse à la sécurité informatique — toujours dans un cadre légal et éthique.</p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="https://github.com/themonsterdev" target="_blank" rel="noopener">Voir mon GitHub →</a>
+          <a class="btn btn-ghost" href="#projets">Mes projets</a>
+        </div>
+      </div>
+
+      <div class="terminal" aria-hidden="true">
+        <div class="terminal-bar"><span></span><span></span><span></span></div>
+        <div class="terminal-body" id="terminalBody"></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="competences">
+    <div class="container">
+      <div class="section-eyebrow reveal">01 — Compétences</div>
+      <h2 class="section-title reveal">Ce que je sais faire</h2>
+      <p class="section-sub reveal">Les domaines sur lesquels je travaille au quotidien, entre code, analyse binaire et labos isolés.</p>
+
+      <div class="skills-bento">
+        <article class="skill-card skill-card--featured reveal">
+          <div class="skill-top">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5M11 8v6M8 11h6" />
+              </svg>
+            </div>
+            <span class="skill-meta">01 · Cœur</span>
+          </div>
+          <h3>Reverse engineering</h3>
+          <p class="skill-desc">Lecture de flux ASM, analyse statique de binaires ELF/console et contournement de contraintes d'environnement.</p>
+          <div class="skill-list">
+            <span class="tag">IDA Pro</span>
+            <span class="tag">GDB</span>
+            <span class="tag">objdump</span>
+            <span class="tag">Binwalk</span>
+            <span class="tag">QEMU</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-top">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" />
+              </svg>
+            </div>
+            <span class="skill-meta">02 · 5 outils</span>
+          </div>
+          <h3>Développement</h3>
+          <p class="skill-desc">Outils CLI, scripts d'automatisation et interfaces web sobres.</p>
+          <div class="skill-list">
+            <span class="tag">C/C++</span>
+            <span class="tag">Python</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML/CSS</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-top">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3 4.5 6.5v5.5c0 4.8 3.2 8.7 7.5 10 4.3-1.3 7.5-5.2 7.5-10V6.5L12 3Z" />
+                <path d="m9.5 12 1.7 1.7 3.3-3.4" />
+              </svg>
+            </div>
+            <span class="skill-meta">03 · 5 axes</span>
+          </div>
+          <h3>Sécurité</h3>
+          <p class="skill-desc">Méthodologie CTF, inspection réseau et compréhension des surfaces d'attaque.</p>
+          <div class="skill-list">
+            <span class="tag">CTF</span>
+            <span class="tag">Analyse statique</span>
+            <span class="tag">Analyse dynamique</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Wireshark</span>
+          </div>
+        </article>
+
+        <article class="skill-card skill-card--wide reveal">
+          <div class="skill-top">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 7h16M4 12h16M4 17h10" />
+                <circle cx="18" cy="17" r="2" />
+              </svg>
+            </div>
+            <span class="skill-meta">04 · Workflow</span>
+          </div>
+          <h3>Outils &amp; environnements</h3>
+          <p class="skill-desc">Builds reproductibles, conteneurs isolés et documentation versionnée.</p>
+          <div class="skill-list">
+            <span class="tag">Git</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Make</span>
+            <span class="tag">Bash</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">MkDocs</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="container">
+      <div class="section-eyebrow reveal">02 — Stack</div>
+      <h2 class="section-title reveal">Niveau par technologie</h2>
+      <p class="section-sub reveal">Une estimation honnête de mon aisance sur chaque outil.</p>
+      <div class="stack-grid" id="stackGrid"></div>
+    </div>
+  </section>
+
+  <section id="parcours">
+    <div class="container">
+      <div class="section-eyebrow reveal">03 — Parcours</div>
+      <h2 class="section-title reveal">Quelques étapes</h2>
+      <p class="section-sub reveal">Un résumé de mon parcours et de mes centres d'intérêt.</p>
+
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-date">2025 — aujourd'hui</div>
+          <h3>Reverse engineering · PS5 / FreeBSD</h3>
+          <p>Recherche sur l'écosystème PS5 et l'analyse de FreeBSD et de ses composants open source. Publication d'outils et de notes techniques.</p>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-date">2020</div>
+          <h3>Certification Développement web &amp; applications</h3>
+          <p>Validation d'une certification en développement web et mobile. Approfondissement des frameworks et de l'outillage moderne.</p>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-date">2016 — 2020</div>
+          <h3>Développement web · frameworks</h3>
+          <p>Apprentissage intensif du web : React, Next.js, Laravel, Symfony, Webpack et bundles. Création de sites et d'applications complètes.</p>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-date">2016</div>
+          <h3>Premier site autour d'un menu</h3>
+          <p>Création d'un site dédié à un menu de jeu, première expérience de mise en ligne et de gestion de projet.</p>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-date">2015</div>
+          <h3>Premiers pas en C++ · modding PS3</h3>
+          <p>Apprentissage du C++ à travers un projet de mod menu (SPRX) pour GTA V sur PS3. Découverte du reverse engineering et de l'écosystème console.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets">
+    <div class="container">
+      <div class="section-eyebrow reveal">02 — Projets</div>
+      <h2 class="section-title reveal">Ce sur quoi je travaille</h2>
+      <p class="section-sub reveal">Une sélection de projets perso et open source autour du dev, du reverse et de la sécurité.</p>
+
+      <div class="grid">
+        
+        <article class="card reveal">
+          <div class="card-head">
+            <span class="card-icon">🧪</span>
+            <span class="card-badge">Open source</span>
+          </div>
+          <h3>freebsd-qemu-lab</h3>
+          <p>Environnement de laboratoire FreeBSD sous QEMU, isolé et reproductible. Scripts de setup, cloud-init, documentation MkDocs Material.</p>
+          <div class="card-tags">
+            <span class="tag">Shell</span>
+            <span class="tag">QEMU</span>
+            <span class="tag">FreeBSD</span>
+            <span class="tag">MkDocs</span>
+          </div>
+          <div class="card-links">
+            <a class="card-link" href="https://github.com/themonsterdev/freebsd-qemu-lab" target="_blank" rel="noopener">GitHub →</a>
+            <a class="card-link" href="https://themonsterdev.github.io/freebsd-qemu-lab/" target="_blank" rel="noopener">Docs →</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-head">
+            <span class="card-icon">🔓</span>
+            <span class="card-badge">Open source</span>
+          </div>
+          <h3>crackme-lab</h3>
+          <p>Collection de challenges CrackMe de difficulté progressive : strings, XOR, strcmp, vérification en assembleur. Chaque défi contient un binaire, un flag et un write-up.</p>
+          <div class="card-tags">
+            <span class="tag">Reverse</span>
+            <span class="tag">CrackMe</span>
+            <span class="tag">ASM</span>
+            <span class="tag">CTF</span>
+          </div>
+          <div class="card-links">
+            <a class="card-link" href="https://github.com/themonsterdev/crackme-lab" target="_blank" rel="noopener">GitHub →</a>
+            <a class="card-link" href="https://themonsterdev.github.io/crackme-lab/" target="_blank" rel="noopener">Docs →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="writeups">
+    <div class="container">
+      <div class="section-eyebrow reveal">05 — Write-ups</div>
+      <h2 class="section-title reveal">Derniers articles</h2>
+      <p class="section-sub reveal">Analyses de challenges et notes techniques issus de crackme-lab.</p>
+
+      <div class="writeups">
+        <a class="writeup reveal" href="https://themonsterdev.github.io/crackme-lab/writeups/01-easy-strings/" target="_blank" rel="noopener">
+          <div class="writeup-main">
+            <span class="writeup-title">01 — Easy Strings : extraction statique</span>
+            <span class="writeup-meta">2026 · Reverse · ELF x86-64</span>
+          </div>
+          <span class="writeup-arrow">→</span>
+        </a>
+
+        <a class="writeup reveal" href="https://themonsterdev.github.io/crackme-lab/writeups/02-easy-xor/" target="_blank" rel="noopener">
+          <div class="writeup-main">
+            <span class="writeup-title">02 — Easy XOR : désassemblage et décodage .rodata</span>
+            <span class="writeup-meta">2026 · Reverse · objdump</span>
+          </div>
+          <span class="writeup-arrow">→</span>
+        </a>
+
+        <a class="writeup reveal" href="https://themonsterdev.github.io/crackme-lab/writeups/03-medium-strcmp/" target="_blank" rel="noopener">
+          <div class="writeup-main">
+            <span class="writeup-title">03 — Medium strcmp : analyse statique et limite ptrace/QEMU</span>
+            <span class="writeup-meta">2026 · Reverse · Docker amd64</span>
+          </div>
+          <span class="writeup-arrow">→</span>
+        </a>
+
+        <a class="writeup reveal" href="https://themonsterdev.github.io/crackme-lab/writeups/04-hook-the-game/" target="_blank" rel="noopener">
+          <div class="writeup-main">
+            <span class="writeup-title">04 — Hook the Game</span>
+            <span class="writeup-meta">2026 · Reverse · Hooking</span>
+          </div>
+          <span class="writeup-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <div class="container">
+      <div class="section-eyebrow reveal">06 — À propos</div>
+      <h2 class="section-title reveal">Cadre & parcours</h2>
+      <p class="section-sub reveal">Qui je suis, et comment je travaille.</p>
+
+      <div class="about-grid">
+        <div class="about-col reveal">
+          <h3>👤 Qui je suis</h3>
+          <p>Je suis développeur, passionné par la rétro-ingénierie et la sécurité informatique. J'aime comprendre comment les choses fonctionnent, apprendre en continu et partager ce que je fais sur GitHub. N'hésite pas à me contacter pour collaborer sur des projets légitimes.</p>
+          <div class="stat-list">
+            <div class="stat"><strong>∞</strong><span>Curiosité</span></div>
+            <div class="stat"><strong>24/7</strong><span>Apprentissage</span></div>
+            <div class="stat"><strong>100%</strong><span>Open source</span></div>
+            <div class="stat"><strong>0</strong><span>Limites</span></div>
+          </div>
+        </div>
+
+        <div class="about-col ethics-col reveal">
+          <h3>⚖️ Charte éthique</h3>
+          <p>Tout mon travail en reverse engineering et en sécurité est réalisé dans un cadre légal : sur mes propres systèmes, en CTF, ou avec autorisation explicite.</p>
+          <p>Je ne publie ni exploits, ni contournement de protections, ni contenu susceptible de nuire à des utilisateurs ou à des appareils.</p>
+          <div class="stat-list">
+            <div class="stat"><strong>CTF</strong><span>Environnement légal</span></div>
+            <div class="stat"><strong>Labo</strong><span>Systèmes perso</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box reveal">
+        <div class="section-eyebrow">07 — Contact</div>
+        <h2 class="section-title" style="margin-bottom:8px">Parlons-en</h2>
+        <p class="section-sub" style="margin:0 auto 20px">Une idée, une collaboration, une question ? Passe par GitHub.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="https://github.com/themonsterdev" target="_blank" rel="noopener">GitHub →</a>
+          <a class="btn btn-ghost" href="mailto:contact@example.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2025 TheMonsterDev — Fait avec ❤️ et du code.</div>
+      <div class="footer-links">
+        <a href="https://github.com/themonsterdev" target="_blank" rel="noopener">GitHub</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ---------- Stack générée depuis un tableau ---------- */
+    const stack = [
+      { name: 'Python', level: 90 },
+      { name: 'JavaScript', level: 80 },
+      { name: 'C / C++', level: 70 },
+      { name: 'IDA Pro', level: 75 },
+      { name: 'GDB / x64dbg', level: 70 },
+      { name: 'Linux', level: 85 },
+    ];
+
+    const stackGrid = document.getElementById('stackGrid');
+    stack.forEach((s) => {
+      const item = document.createElement('div');
+      item.className = 'stack-item reveal';
+      item.innerHTML = `
+        <div class="stack-head"><span>${s.name}</span><span>${s.level}%</span></div>
+        <div class="bar"><div class="bar-fill" data-width="${s.level}"></div></div>
+      `;
+      stackGrid.appendChild(item);
+    });
+
+    /* ---------- Terminal animé (frappe caractère par caractère) ---------- */
+    const lines = [
+      { text: 'whoami', prompt: true },
+      { text: 'dev · reverse · security', ok: true },
+      { text: 'cat /etc/ethics', prompt: true },
+      { text: 'legal · ctf · authorized only', ok: true },
+      { text: 'ls projects/', prompt: true },
+      { text: 'tools/  writeups/  web/', warn: true },
+    ];
+
+    const term = document.getElementById('terminalBody');
+    let lineIndex = 0;
+
+    function typeChar(el, text, i, cb) {
+      if (i >= text.length) { cb(); return; }
+      el.textContent += text[i];
+      setTimeout(() => typeChar(el, text, i + 1, cb), 45);
+    }
+
+    function runLine() {
+      if (lineIndex >= lines.length) {
+        const c = document.createElement('span');
+        c.className = 'cursor';
+        term.appendChild(c);
+        return;
+      }
+      const line = lines[lineIndex];
+      const el = document.createElement('div');
+
+      if (line.prompt) {
+        el.innerHTML = '<span class="prompt">$</span> <span class="typed"></span>';
+        term.appendChild(el);
+        const typed = el.querySelector('.typed');
+        typeChar(typed, line.text, 0, () => {
+          lineIndex++;
+          setTimeout(runLine, 450);
+        });
+      } else {
+        el.className = line.ok ? 'ok' : 'warn';
+        el.style.opacity = '0';
+        el.style.transition = 'opacity .25s';
+        el.textContent = line.text;
+        term.appendChild(el);
+        requestAnimationFrame(() => { el.style.opacity = '1'; });
+        lineIndex++;
+        setTimeout(runLine, 450);
+      }
+    }
+    runLine();
+
+    /* ---------- Thème clair/sombre ---------- */
+    const toggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light') {
+      root.setAttribute('data-theme', 'light');
+      toggle.textContent = '☀️';
+    }
+
+    toggle.addEventListener('click', () => {
+      const isLight = root.getAttribute('data-theme') === 'light';
+      root.setAttribute('data-theme', isLight ? 'dark' : 'light');
+      toggle.textContent = isLight ? '🌙' : '☀️';
+      localStorage.setItem('theme', isLight ? 'dark' : 'light');
+    });
+
+    /* ---------- Menu mobile ---------- */
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+
+    burger.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      burger.textContent = open ? '✕' : '☰';
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    });
+
+    navLinks.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        burger.textContent = '☰';
+        burger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* ---------- Reveal au scroll ---------- */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    /* ---------- Barres de stack animées ---------- */
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const w = e.target.dataset.width;
+          e.target.style.width = w + '%';
+          barObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.4 });
+
+    document.querySelectorAll('.bar-fill').forEach((b) => barObserver.observe(b));
+
+    /* ---------- Lien actif dans la nav ---------- */
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const id = e.target.id;
+          navAnchors.forEach((a) => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+    sections.forEach((s) => navObserver.observe(s));
+
+    /* ---------- Barre de progression du scroll ---------- */
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const ratio = h.scrollTop / (h.scrollHeight - h.clientHeight);
+      progress.style.width = (ratio * 100) + '%';
+      progress.setAttribute('aria-valuenow', Math.round(ratio * 100));
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
